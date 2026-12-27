@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="#09090B"/>
+  <rect width="1280" height="720" fill="url(#g)" opacity="0.55"/>
+  <circle cx="520" cy="360" r="240" fill="#09090B" opacity="0.4"/>
+  <path d="M560 240 L760 360 L560 480 Z" fill="#FAFAFA" opacity="0.85"/>
+  <text x="60" y="660" font-family="sans-serif" font-weight="bold" font-size="40" fill="#FAFAFA" opacity="0.8">ClipFlow</text>
+</svg>

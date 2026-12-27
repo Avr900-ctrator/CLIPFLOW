@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10B981"/>
+      <stop offset="1" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="r" cx="0.3" cy="0.2" r="1">
+      <stop offset="0" stop-color="#10B981" stop-opacity="0.6"/>
+      <stop offset="1" stop-color="#09090B" stop-opacity="1"/>
+    </radialGradient>
+  </defs>
+  <rect width="1080" height="1920" fill="url(#r)"/>
+  <circle cx="470" cy="850" r="390" fill="url(#g)" opacity="0.35"/>
+  <circle cx="690" cy="1520" r="260" fill="#06B6D4" opacity="0.25"/>
+  <text x="60" y="1780" font-family="sans-serif" font-weight="bold" font-size="56" fill="#FAFAFA" opacity="0.9">ClipFlow</text>
+  <text x="60" y="1840" font-family="sans-serif" font-size="34" fill="#FAFAFA" opacity="0.6">9:16 viral clip</text>
+</svg>
