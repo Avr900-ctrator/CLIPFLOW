@@ -10,6 +10,7 @@ import Odometer from '@/components/Odometer';
 import ScrollProgress from '@/components/ScrollProgress';
 import PageTransition from '@/components/PageTransition';
 import WaitlistButton from '@/components/WaitlistButton';
+import LocalLeads from '@/components/LocalLeads';
 import { useStore } from '@/lib/store';
 import { formatINR } from '@/lib/economics';
 
@@ -331,6 +332,7 @@ export default function Landing() {
               Preview Demo — simulated payouts
             </span>
             <WaitlistButton label="Join Waitlist" className="flex min-h-[44px] items-center gap-2 rounded-xl bg-card px-4 py-2 text-xs font-semibold text-text ring-1 ring-border hover:text-text" />
+            <LocalLeads className="min-h-[44px] rounded-lg px-3 py-2 text-[11px] font-medium text-muted/70 underline-offset-4 hover:text-muted hover:underline" label="View Local Leads" />
           </div>
           <p className="text-xs text-muted">© 2025 ClipFlow · Simulated demo — no real payments.</p>
         </div>

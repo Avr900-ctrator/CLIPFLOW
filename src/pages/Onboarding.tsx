@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react';
 import ClipFlowLogo from '@/components/ClipFlowLogo';
 import { useStore } from '@/lib/store';
 import { isValidEmail, isValidHandle, isValidPayPal, isValidUPI } from '@/lib/validate';
@@ -60,9 +61,17 @@ export default function Onboarding() {
   return (
     <div className="flex min-h-screen flex-col bg-bg">
       <header className="border-b border-border px-4 py-4">
-        <Link to="/">
-          <ClipFlowLogo size={28} />
-        </Link>
+        <div className="mx-auto flex max-w-md items-center justify-between">
+          <Link to="/">
+            <ClipFlowLogo size={28} />
+          </Link>
+          <button
+            onClick={() => navigate(-1)}
+            className="flex min-h-[44px] items-center gap-2 rounded-xl bg-card px-4 py-2 text-sm font-semibold text-muted ring-1 ring-border hover:text-text"
+          >
+            <ArrowLeft size={16} /> Back
+          </button>
+        </div>
       </header>
       <main className="mx-auto w-full max-w-md flex-1 px-4 py-10">
         <h1 className="font-display text-3xl font-extrabold text-text">Set up your profile</h1>
@@ -141,7 +150,6 @@ export default function Onboarding() {
             onClick={submit}
             className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 font-semibold text-text transition-transform hover:scale-[1.02] active:scale-[0.98]"
           >
-            {payoutMethod === 'upi' && !isValidUPI(payoutAddress) ? null : null}
             Finish Setup
           </button>
           <button

@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { LayoutDashboard, LogOut, RefreshCcw, Wallet, User, Clapperboard } from 'lucide-react';
 import ClipFlowLogo from './ClipFlowLogo';
 import RoleSwitcher from './RoleSwitcher';
+import LocalLeads from './LocalLeads';
 import { useStore } from '@/lib/store';
 
 export default function Navbar() {
@@ -30,7 +31,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2.5">
             <ClipFlowLogo size={30} />
             <span
-              className="hidden rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-warning sm:inline-block"
+              className="rounded-full border border-warning/40 bg-warning/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-warning max-sm:max-w-[110px] max-sm:truncate sm:px-2.5 sm:text-[10px]"
               title="All payouts and generation are simulated in this preview"
             >
               Preview Demo — simulated payouts
@@ -60,6 +61,7 @@ export default function Navbar() {
                     <MenuItem icon={Wallet} label="Payouts" onClick={() => navigate('/payouts')} />
                     <MenuItem icon={LayoutDashboard} label="My Storefront" onClick={() => navigate(`/c/${me.handle}`)} />
                     <MenuItem icon={Clapperboard} label="Demo Storefront (/c/demo)" onClick={() => navigate('/c/demo')} />
+                    <LocalLeads className="flex min-h-[44px] w-full items-center gap-3 rounded-lg px-3 py-2 text-left text-sm font-medium text-muted transition-colors hover:bg-white/5 hover:text-text" label="View Local Leads" />
                     <MenuItem
                       icon={RefreshCcw}
                       label="Reset Demo Data"
@@ -86,7 +88,7 @@ export default function Navbar() {
         ) : (
           <div className="flex items-center gap-3">
             <span
-              className="hidden rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-warning md:inline-block"
+              className="rounded-full border border-warning/40 bg-warning/10 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-warning max-md:max-w-[110px] max-md:truncate md:px-2.5 md:text-[10px]"
               title="All payouts and generation are simulated in this preview"
             >
               Preview Demo — simulated payouts
