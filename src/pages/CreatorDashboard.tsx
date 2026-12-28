@@ -8,6 +8,7 @@ import {
   IndianRupee,
   Link2,
   Loader2,
+  Package,
   Play,
   Users,
   Wallet,
@@ -76,6 +77,19 @@ export default function CreatorDashboard() {
   const copyCaption = (text: string) => {
     navigator.clipboard?.writeText(text).then(
       () => pushToast({ title: 'Copied to clipboard.', variant: 'success' }),
+      () => pushToast({ title: 'Copy failed.', variant: 'error' })
+    );
+  };
+
+  const copyClipPack = (clip: { title: string; hookScore: number; kineticCaption: string; socialCaptionHashtags: string }) => {
+    const pack = [
+      `Title: ${clip.title}`,
+      `Hook: ${clip.kineticCaption} (${clip.hookScore}/100)`,
+      `Caption: ${clip.title}`,
+      `Hashtags: ${clip.socialCaptionHashtags}`,
+    ].join('\n');
+    navigator.clipboard?.writeText(pack).then(
+      () => pushToast({ title: 'Clip pack copied — title, hook, caption and hashtags.', variant: 'success' }),
       () => pushToast({ title: 'Copy failed.', variant: 'error' })
     );
   };
@@ -200,6 +214,14 @@ export default function CreatorDashboard() {
                           )}
                           <ClipCard clip={clip} />
                           <div className="flex gap-2 p-3 pt-0">
+                            <button
+                              onClick={() => copyClipPack(clip)}
+                              className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-primary/15 text-xs font-semibold text-primary-300 ring-1 ring-primary/30 hover:bg-primary/25"
+                            >
+                              <Package size={14} /> Copy Clip Pack
+                            </button>
+                          </div>
+                          <div className="flex gap-2 px-3 pb-3">
                             <button
                               onClick={() => copyCaption(clip.socialCaptionHashtags)}
                               className="flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl bg-card text-xs font-semibold text-muted ring-1 ring-border hover:text-text"

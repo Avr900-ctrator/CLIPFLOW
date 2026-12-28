@@ -27,7 +27,15 @@ export default function Navbar() {
     <header className="glass sticky top-0 z-50 border-b border-border">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
         <Link to={me ? (me.role === 'creator' ? '/creator' : '/clipper') : '/'} aria-label="ClipFlow home">
-          <ClipFlowLogo size={30} />
+          <div className="flex items-center gap-2.5">
+            <ClipFlowLogo size={30} />
+            <span
+              className="hidden rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-warning sm:inline-block"
+              title="All payouts and generation are simulated in this preview"
+            >
+              Preview Demo — simulated payouts
+            </span>
+          </div>
         </Link>
 
         {me ? (
@@ -76,12 +84,20 @@ export default function Navbar() {
             </div>
           </div>
         ) : (
-          <Link
-            to="/sign-in"
-            className="min-h-[44px] rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-text transition-transform hover:scale-[1.03] active:scale-[0.97]"
-          >
-            Start Clipping
-          </Link>
+          <div className="flex items-center gap-3">
+            <span
+              className="hidden rounded-full border border-warning/40 bg-warning/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wide text-warning md:inline-block"
+              title="All payouts and generation are simulated in this preview"
+            >
+              Preview Demo — simulated payouts
+            </span>
+            <Link
+              to="/sign-in"
+              className="min-h-[44px] rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-text transition-transform hover:scale-[1.03] active:scale-[0.97]"
+            >
+              Start Clipping
+            </Link>
+          </div>
         )}
       </div>
     </header>
